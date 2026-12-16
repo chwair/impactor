@@ -173,12 +173,6 @@ jobs:
           name: ${{ env.BINARY_NAME }}-macos-slice-intel
           path: dist/slices
 
-      - name: Setup Certificates
-        uses: apple-actions/import-codesign-certs@5142e029c445c10ffc7149d172e540235a065466 # v7.0.0
-        with:
-          p12-file-base64: ${{ secrets.DEV_ID_P12_BASE64 }}
-          p12-password: ${{ secrets.DEV_ID_P12_PASSWORD }}
-
       - name: Download CreateDMG
         run: |
           brew install create-dmg
@@ -193,7 +187,7 @@ jobs:
           mkdir -p dist/dmg
           mv dist/${{ env.BUNDLE_NAME }}.app dist/dmg/
           codesign --deep --force --options runtime \
-            --sign "${{ secrets.DEV_ID_IDENTITY_NAME }}" dist/dmg/${{ env.BUNDLE_NAME }}.app
+            --sign - dist/dmg/${{ env.BUNDLE_NAME }}.app
 
       - name: Create DMG
         run: |
